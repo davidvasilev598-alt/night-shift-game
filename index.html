@@ -3,404 +3,351 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>NIGHT SHIFT</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>NIGHT SHIFT 2.0</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050609;color:#eee;font-family:Arial,sans-serif;touch-action:manipulation;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-button{font-weight:bold;color:#eee;background:#171920;border:1px solid #555;padding:12px 17px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button:active{background:#7c1722}
-.hidden{display:none!important}
-.screen{position:absolute;inset:0}
-#menu{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 70% 40%,#39212b 0,#101016 38%,#030407 80%)}
-.menuBox{width:min(90%,480px);padding:25px;background:#08090ddd;border:1px solid #5d343c;box-shadow:0 0 55px #000}
-.logo{font-size:clamp(38px,8vw,76px);font-weight:1000;letter-spacing:5px;color:#d52b3b;text-shadow:3px 3px #300}
-.sub{color:#999;letter-spacing:5px;margin:0 0 22px}
-.menuBox button{display:block;width:100%;margin:8px 0;text-align:left;font-size:16px;padding:13px}
-.menuBox button span{float:right;color:#999;font-size:12px}
-#office{background:#08090d}
-.officeScene{position:absolute;inset:0;background:linear-gradient(#101018 0 10%,#25212b 10% 12%,#11121a 12% 65%,#08090c 65%);overflow:hidden}
-.ceiling{position:absolute;top:0;left:0;right:0;height:12%;background:repeating-linear-gradient(90deg,#15151b 0 70px,#29232b 72px 74px)}
-.backWall{position:absolute;left:14%;right:14%;top:12%;height:65%;background:linear-gradient(90deg,#17141b,#28232a 50%,#17141b);border:5px solid #08090d;box-shadow:inset 0 0 80px #000}
-.window{position:absolute;top:23%;left:31%;width:38%;height:35%;background:linear-gradient(#080a12,#11101a);border:8px solid #090a0e;box-shadow:0 0 15px #000,inset 0 0 35px #000}
-.window:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 35px,#ffffff08 36px 37px)}
-.poster{position:absolute;top:20%;width:13%;height:27%;background:linear-gradient(135deg,#4b2028,#17131b);border:4px solid #08090d;display:flex;align-items:center;justify-content:center;text-align:center;color:#a76c70;font-size:12px;letter-spacing:2px}
-.poster.left{left:15%}.poster.right{right:15%}
-.desk{position:absolute;bottom:0;left:10%;right:10%;height:29%;background:linear-gradient(#28232a,#100f14 35%,#08090c);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
-.monitor{position:absolute;bottom:19%;left:42%;width:16%;height:15%;background:#071016;border:5px solid #272a30;box-shadow:0 0 15px #182e36}
-.monitor:after{content:"SYSTEM READY";font-size:9px;color:#63b6a0;display:block;text-align:center;margin-top:15px}
-.officeLabel{position:absolute;top:15px;left:15px;color:#999;font-size:12px;letter-spacing:2px}
-.door{position:absolute;top:15%;bottom:20%;width:17%;background:repeating-linear-gradient(0deg,#16171d 0 24px,#25252d 25px 27px);border:5px solid #050609;z-index:3}
-.door.left{left:0}.door.right{right:0}
-.door.closed{background:repeating-linear-gradient(0deg,#292b32 0 24px,#44434a 25px 27px);box-shadow:0 0 30px #000}
-.doorTag{position:absolute;top:4px;left:0;right:0;text-align:center;font-size:10px;color:#aaa}
-.lightBeam{position:absolute;top:15%;bottom:20%;width:25%;background:linear-gradient(90deg,#fff5b000,#fff5b055);z-index:2;pointer-events:none}
-.lightBeam.left{left:0}.lightBeam.right{right:0;transform:scaleX(-1)}
-.controls{position:absolute;bottom:0;left:0;right:0;height:19%;z-index:5;display:flex;justify-content:space-around;align-items:center;background:#08090def;border-top:2px solid #333;gap:5px;padding:8px}
-.controlGroup{display:flex;gap:5px;align-items:center}
-.controlBtn{min-width:65px;min-height:55px;font-size:11px;padding:6px}
-.controlBtn.active{background:#8b1825;border-color:#ff5965}
-.controlBtn.lightOn{background:#a08b32;color:#fff}
-#hud{position:absolute;top:15px;right:15px;z-index:8;text-align:right;text-shadow:0 2px 4px #000;font-weight:bold}
-#clock{font-size:27px}.small{font-size:12px;color:#aaa}
-#powerBar{width:120px;height:8px;background:#333;margin:5px 0 5px auto}
-#powerFill{height:100%;width:100%;background:#6be39a;transition:width .2s}
-#cameraPanel{position:absolute;inset:0;background:#080b0e;z-index:10;display:flex;flex-direction:column;padding:12px}
-.camTop{display:flex;justify-content:space-between;align-items:center;padding:5px 0 12px;gap:10px}
-.camFeed{flex:1;min-height:0;position:relative;overflow:hidden;border:2px solid #59656a;background:radial-gradient(ellipse,#283039,#080b0e 75%);display:flex;align-items:center;justify-content:center}
-.camFeed:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#fff0 0 3px,#fff1 4px 5px);pointer-events:none}
-.camRoomName{position:absolute;top:14px;left:14px;color:#b5c4c5;letter-spacing:2px;font-size:13px}
-.camScene{font-size:clamp(55px,15vw,110px);filter:grayscale(1) brightness(.65);text-shadow:0 0 20px #fff4;z-index:1}
-.camStatic{position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
-.camMap{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:10px 0}
-.camMap button{font-size:11px;padding:9px 2px;min-height:40px}
-.camMap button.selected{border:2px solid #6be39a;color:#6be39a}
-.camBottom{display:flex;justify-content:space-between;align-items:center}
-#overlay{position:absolute;inset:0;background:#000e;z-index:30;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
-.dialog{max-width:430px;width:100%;background:#111218;border:1px solid #69323a;padding:25px;box-shadow:0 0 50px #000}
-.dialog h1{color:#d52b3b;letter-spacing:3px}
-.dialog button{margin-top:12px;width:100%}
-#toast{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);z-index:20;background:#000d;padding:15px 22px;color:#fff;display:none;text-align:center}
-#settings{position:absolute;inset:0;background:#08090d;z-index:25;padding:25px;overflow:auto}
-#settings button{margin-top:15px}
-#story{position:absolute;inset:0;background:#050609;z-index:40;display:flex;align-items:center;justify-content:center;padding:30px}
-.storyText{max-width:600px;line-height:1.8;color:#c8c8c8;font-size:17px}
-#jumpscare{position:absolute;inset:0;background:#050505;z-index:60;display:flex;align-items:center;justify-content:center;font-size:clamp(100px,35vw,250px);animation:shake .08s infinite;color:#eee}
-#rotate{position:fixed;inset:0;background:#050609;z-index:99999;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;color:#d52b3b;font-weight:bold;font-size:22px;letter-spacing:2px}
-.rotateIcon{display:block;font-size:55px;margin-bottom:20px}
-@keyframes shake{0%{transform:translate(4px,-3px)}50%{transform:translate(-4px,3px)}100%{transform:translate(2px,2px)}}
-@media(orientation:portrait){
- #rotate{display:flex}
+body{margin:0;background:#050607;color:#eee;font-family:Arial,sans-serif;overflow:hidden;touch-action:manipulation}
+button{font-weight:bold;color:white;background:#202326;border:1px solid #666;padding:12px;border-radius:4px}
+button:active{background:#555}
+#game{height:100dvh;width:100vw;position:relative;overflow:hidden;background:#080a0d}
+.screen{position:absolute;inset:0;display:none}
+.screen.active{display:flex}
+#menu{background:radial-gradient(ellipse at center,#292929,#050505 70%);align-items:center;justify-content:center;text-align:center;flex-direction:column}
+.logo{font-size:clamp(35px,8vw,75px);font-weight:1000;letter-spacing:5px;text-shadow:4px 4px #8a1717,0 0 30px #9c1616}
+.subtitle{letter-spacing:6px;color:#aaa;font-size:12px;margin:8px}
+.menuButtons{display:flex;flex-direction:column;gap:10px;width:min(300px,80vw);margin-top:35px}
+.menuButtons button{background:#111;border:1px solid #777;font-size:15px;padding:15px;letter-spacing:2px}
+#office{background:linear-gradient(#090b0e,#17191c 50%,#050607);display:none}
+#office.active{display:block}
+.topbar{position:absolute;top:8px;left:12px;z-index:10;font-size:13px;text-shadow:0 2px 5px black}
+#clock{font-size:24px;font-weight:bold}
+#nightLabel{color:#aaa}
+#powerBox{position:absolute;right:12px;top:10px;text-align:right;z-index:10;font-size:13px}
+#power{font-size:22px;font-weight:bold}
+#usage{display:flex;gap:4px;justify-content:flex-end;margin-top:5px}
+.usagebar{height:8px;width:13px;background:#333;border:1px solid #666}
+.usagebar.on{background:#eee}
+#room{
+ position:absolute;inset:0;
+ background:
+ linear-gradient(90deg,transparent 0%,#0008 8%,transparent 20%,transparent 80%,#0008 92%,transparent),
+ linear-gradient(#15191c 0%,#25282b 45%,#101214 46%,#050607 100%);
 }
-@media(max-height:500px){
- .controls{height:22%;padding:4px}
- .controlBtn{min-width:58px;min-height:43px;font-size:10px}
- .door{bottom:22%}
- .lightBeam{bottom:22%}
- .camMap{padding:5px 0}
- .camMap button{min-height:32px;padding:5px 2px}
- .menuBox{padding:14px}
- .menuBox button{padding:9px;margin:5px 0}
+.wall{position:absolute;left:14%;right:14%;top:0;height:75%;border-left:7px solid #090a0b;border-right:7px solid #090a0b;background:linear-gradient(90deg,#16191c,#25282a 50%,#171a1d);box-shadow:inset 0 0 70px #000}
+.backdoor{position:absolute;left:50%;top:13%;transform:translateX(-50%);height:52%;width:29%;background:linear-gradient(90deg,#050607,#25282a 50%,#050607);border:8px solid #090a0b;box-shadow:0 0 35px #000}
+.backdoor:after{content:"";position:absolute;inset:8px;border:1px solid #454545}
+.poster{position:absolute;top:16%;left:20%;width:17%;height:19%;background:#101313;border:4px solid #444;transform:rotate(-3deg);display:grid;place-items:center;text-align:center;color:#777;font-size:10px}
+.poster.right{left:auto;right:20%;transform:rotate(3deg)}
+.desk{position:absolute;bottom:-3%;left:19%;right:19%;height:28%;background:linear-gradient(#282727,#101112 25%,#050607);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);border-top:5px solid #555}
+.monitor{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);width:22%;height:13%;background:#030707;border:6px solid #444;box-shadow:0 0 20px #000;display:grid;place-items:center;color:#51605a;font-size:10px}
+.fan{position:absolute;bottom:26%;left:39%;font-size:clamp(25px,5vw,55px);color:#777;animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.doorway{position:absolute;top:10%;height:65%;width:13%;background:#030405;border:5px solid #090a0b;overflow:hidden}
+.doorway.left{left:0}
+.doorway.right{right:0}
+.door{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#292c2f 0 22px,#111315 23px 27px);transform:translateY(-105%);transition:.25s;border:3px solid #555}
+.door.closed{transform:translateY(0)}
+.doorlight{position:absolute;inset:0;background:#d9d7a2;opacity:0;transition:.15s;box-shadow:inset 0 0 45px #fff}
+.doorlight.on{opacity:.5}
+.control{position:absolute;top:39%;width:12%;display:flex;flex-direction:column;gap:8px;z-index:5}
+.control.left{left:13%}
+.control.right{right:13%}
+.control button{font-size:10px;padding:12px 3px;background:#151719;border-color:#777}
+.control button.active{background:#922222;border-color:#f44}
+#enemyOffice{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;font-size:clamp(75px,18vw,170px);filter:drop-shadow(0 0 20px red);opacity:0;transition:.2s}
+#enemyOffice.show{opacity:1}
+#camToggle{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);z-index:20;width:150px;background:#16191b;border:2px solid #888;letter-spacing:2px}
+#camera{position:absolute;inset:0;background:#080b0b;display:none;z-index:15}
+#camera.active{display:block}
+.camScene{position:absolute;inset:0;background:linear-gradient(#1b2020,#080a0a);overflow:hidden}
+.camScene:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff12 4px 5px);pointer-events:none}
+.camName{position:absolute;top:5%;left:4%;font-size:18px;font-weight:bold;z-index:2}
+.camNoise{position:absolute;inset:0;background:repeating-radial-gradient(#ffffff18 0 1px,transparent 2px 4px);opacity:.13;animation:noise .15s infinite}
+@keyframes noise{50%{opacity:.3}}
+.camDecor{position:absolute;inset:20% 10% 12%;border:5px solid #303333;background:repeating-linear-gradient(90deg,#101414 0 22%,#222727 23% 24%);display:grid;place-items:center}
+.camEnemy{font-size:clamp(50px,12vw,110px);filter:drop-shadow(0 0 15px #000)}
+.camEmpty{color:#777;letter-spacing:5px;font-size:13px}
+#map{position:absolute;right:3%;bottom:5%;width:27%;height:45%;background:#090c0cdd;border:2px solid #777;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px;z-index:4}
+.mapbtn{font-size:10px;padding:5px;background:#252a2a;border:1px solid #555}
+.mapbtn.selected{background:#8c2424;border-color:#f66}
+#camClose{position:absolute;bottom:4%;left:4%;z-index:5}
+#camLabel{position:absolute;bottom:5%;left:4%;color:#bbb;font-size:12px}
+#message{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:50;text-align:center;font-size:clamp(20px,5vw,40px);font-weight:bold;text-shadow:0 0 15px red;display:none;width:90%}
+#overlay{position:absolute;inset:0;background:#000e;z-index:40;display:none;align-items:center;justify-content:center;text-align:center;flex-direction:column;padding:20px}
+#overlay.show{display:flex}
+#overlay h1{font-size:clamp(35px,8vw,65px);margin:10px}
+#overlay p{color:#aaa}
+#overlay button{min-width:180px;margin:6px}
+#warning{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);font-size:10px;color:#777;white-space:nowrap}
+@media(orientation:portrait){
+ #game:after{content:"ПОВЕРНИ ТЕЛЕФОН ГОРИЗОНТАЛЬНО";position:absolute;inset:0;background:#08090b;z-index:100;display:grid;place-items:center;text-align:center;font-size:22px;font-weight:bold;letter-spacing:2px;padding:30px}
 }
 </style>
 </head>
 <body>
-
-<div id="rotate"><div><span class="rotateIcon">📱 ↻</span>ПОВЕРНИ ТЕЛЕФОН ГОРИЗОНТАЛЬНО</div></div>
-
-<section id="menu" class="screen">
- <div class="menuBox">
+<div id="game">
+ <section id="menu" class="screen active">
   <div class="logo">NIGHT SHIFT</div>
-  <div class="sub">FAMILY FUN CENTER</div>
-  <p style="color:#888;font-size:12px">НІЧНА ЗМІНА • 1998</p>
-  <button onclick="startGame()">НОВА ГРА <span>▶</span></button>
-  <button onclick="continueGame()">ПРОДОВЖИТИ <span id="continueLabel">—</span></button>
-  <button onclick="showStory()">ІСТОРІЯ <span>📁</span></button>
-  <button onclick="openSettings()">НАЛАШТУВАННЯ <span>⚙</span></button>
-  <button onclick="aboutGame()">ПРО ГРУ <span>?</span></button>
-  <p class="small">ВЕРСІЯ 1.1 • НЕ ЗАЛИШАЙ СВІТЛО УВІМКНЕНИМ</p>
- </div>
-</section>
-
-<section id="office" class="screen hidden">
- <div class="officeScene">
-  <div class="ceiling"></div><div class="backWall"></div>
-  <div class="poster left">HAVE<br>A FUN<br>NIGHT</div>
-  <div class="poster right">SMILE<br>FOR THE<br>CAMERA</div>
-  <div class="window" id="mainWindow"></div>
-  <div class="door left" id="leftDoor"><div class="doorTag">LEFT</div></div>
-  <div class="door right" id="rightDoor"><div class="doorTag">RIGHT</div></div>
-  <div class="lightBeam left hidden" id="leftBeam"></div>
-  <div class="lightBeam right hidden" id="rightBeam"></div>
-  <div class="desk"></div><div class="monitor"></div>
-  <div class="officeLabel">SECURITY OFFICE</div>
- </div>
- <div id="hud">
-  <div id="clock">12 AM</div>
-  <div class="small">NIGHT <span id="nightNum">1</span></div>
-  <div class="small">POWER <span id="powerNum">100</span>%</div>
-  <div id="powerBar"><div id="powerFill"></div></div>
-  <div class="small">USAGE <span id="usage">▮</span></div>
- </div>
- <div class="controls">
-  <div class="controlGroup">
-   <button class="controlBtn" id="leftDoorBtn" onclick="toggleDoor('left')">ЛІВІ<br>ДВЕРІ</button>
-   <button class="controlBtn" id="leftLightBtn" onclick="toggleLight('left')">ЛІВЕ<br>СВІТЛО</button>
+  <div class="subtitle">FAMILY FUN CENTER</div>
+  <div style="color:#777;margin-top:10px;font-size:11px">THE NIGHT IS NOT OVER</div>
+  <div class="menuButtons">
+   <button onclick="startGame(1)">НОВА ГРА</button>
+   <button onclick="startGame(savedNight)">ПРОДОВЖИТИ</button>
+   <button onclick="showSettings()">НАЛАШТУВАННЯ</button>
+   <button onclick="showAbout()">ПРО ГРУ</button>
   </div>
-  <button class="controlBtn" onclick="toggleCameras()">📹<br>КАМЕРИ</button>
-  <div class="controlGroup">
-   <button class="controlBtn" id="rightLightBtn" onclick="toggleLight('right')">ПРАВЕ<br>СВІТЛО</button>
-   <button class="controlBtn" id="rightDoorBtn" onclick="toggleDoor('right')">ПРАВІ<br>ДВЕРІ</button>
+  <div style="position:absolute;bottom:12px;color:#444;font-size:10px">NIGHT SHIFT 2.0 • CLASSIC HORROR</div>
+ </section>
+
+ <section id="office" class="screen">
+  <div id="room">
+   <div class="wall"></div>
+   <div class="backdoor"></div>
+   <div class="poster">FAMILY<br>FUN<br>CENTER</div>
+   <div class="poster right">HAVE A<br>GREAT<br>TIME!</div>
+   <div class="doorway left"><div id="leftDoor" class="door"></div><div id="leftLight" class="doorlight"></div></div>
+   <div class="doorway right"><div id="rightDoor" class="door"></div><div id="rightLight" class="doorlight"></div></div>
+   <div class="control left">
+    <button id="leftDoorBtn" onclick="toggleDoor('left')">ДВЕРІ</button>
+    <button id="leftLightBtn" onclick="toggleLight('left')">СВІТЛО</button>
+   </div>
+   <div class="control right">
+    <button id="rightDoorBtn" onclick="toggleDoor('right')">ДВЕРІ</button>
+    <button id="rightLightBtn" onclick="toggleLight('right')">СВІТЛО</button>
+   </div>
+   <div class="desk"></div>
+   <div class="monitor">SYSTEM ONLINE</div>
+   <div class="fan">✣</div>
+   <div id="enemyOffice"></div>
   </div>
- </div>
-</section>
+  <div class="topbar"><div id="clock">12 AM</div><div id="nightLabel">НІЧ 1</div></div>
+  <div id="powerBox">POWER<br><span id="power">100%</span><div id="usage"></div></div>
+  <button id="camToggle" onclick="toggleCameras()">КАМЕРИ [C]</button>
+  <div id="warning">СЛІДКУЙ ЗА КАМЕРАМИ. БЕРЕЖИ ЕЛЕКТРИКУ.</div>
+ </section>
 
-<div id="cameraPanel" class="hidden">
- <div class="camTop"><b>📹 SECURITY CAMERA SYSTEM</b><button onclick="toggleCameras()">ЗАКРИТИ ✕</button></div>
- <div class="camFeed">
-  <div class="camRoomName" id="camRoomName">CAM 01 • MAIN STAGE</div>
-  <div class="camScene" id="camScene">🎭</div>
-  <div class="camStatic"></div>
-  <div style="position:absolute;bottom:12px;left:12px;color:#aab;font-size:11px">SIGNAL: STABLE • REC</div>
- </div>
- <div class="camMap" id="camMap"></div>
- <div class="camBottom"><span class="small">ВИБЕРИ КАМЕРУ</span><span class="small" id="camStatus">SYSTEM ONLINE</span></div>
-</div>
+ <section id="camera">
+  <div class="camScene" id="camScene">
+   <div class="camName" id="camName">CAM 01 — СЦЕНА</div>
+   <div class="camDecor"><div id="camContent" class="camEmpty">NO MOVEMENT</div></div>
+   <div class="camNoise"></div>
+  </div>
+  <div id="map">
+   <button class="mapbtn selected" onclick="selectCam(0)">CAM 01<br>СЦЕНА</button>
+   <button class="mapbtn" onclick="selectCam(1)">CAM 02<br>ЇДАЛЬНЯ</button>
+   <button class="mapbtn" onclick="selectCam(2)">CAM 03<br>ЗАХІД</button>
+   <button class="mapbtn" onclick="selectCam(3)">CAM 04<br>СХІД</button>
+   <button class="mapbtn" onclick="selectCam(4)">CAM 05<br>КУХНЯ</button>
+   <button class="mapbtn" onclick="selectCam(5)">CAM 06<br>КОМІРКА</button>
+   <button class="mapbtn" onclick="selectCam(6)">CAM 07<br>КОРИДОР</button>
+   <button class="mapbtn" onclick="selectCam(7)">CAM 08<br>СЦЕНА 2</button>
+   <button class="mapbtn" onclick="selectCam(8)">CAM 09<br>АРХІВ</button>
+   <button class="mapbtn" onclick="selectCam(9)">CAM 10<br>ВИХІД</button>
+  </div>
+  <div id="camLabel">SIGNAL: OK</div>
+  <button id="camClose" onclick="toggleCameras()">ЗАКРИТИ КАМЕРИ</button>
+ </section>
 
-<div id="toast"></div>
-<div id="overlay" class="hidden"><div class="dialog" id="dialogContent"></div></div>
-
-<div id="settings" class="hidden">
- <h1>НАЛАШТУВАННЯ</h1>
- <p>Гучність ефектів</p>
- <input id="volume" type="range" min="0" max="100" value="55" style="width:100%">
- <p>Складність</p>
- <select id="difficulty" style="padding:12px;background:#222;color:white;width:100%">
-  <option value="easy">Легка</option><option value="normal" selected>Звичайна</option><option value="hard">Важка</option>
- </select>
- <p class="small">Стеж за камерами, контролюй двері та бережи електрику.</p>
- <button onclick="closeSettings()">ЗБЕРЕГТИ І НАЗАД</button>
-</div>
-
-<div id="story" class="hidden">
- <div class="storyText">
-  <h1 style="color:#c42b3b">FAMILY FUN CENTER</h1>
-  <p>1998 рік. Колись це місце було найгучнішим розважальним центром міста. Діти приходили сюди заради музики, ігор та чотирьох механічних артистів.</p>
-  <p>Але після дивного інциденту заклад зачинили. Минуло багато років. Тепер власник вирішив відкрити його знову.</p>
-  <p>Твоя робота — охороняти будівлю вночі. У службовій записці написано лише одне:</p>
-  <p style="color:#e54b55;font-size:21px">«Якщо побачиш, що хтось рухається — не відводь погляд. І не витрачай усю електрику».</p>
-  <button onclick="hideStory()">НАЗАД</button>
+ <div id="overlay">
+  <h1 id="overlayTitle">NIGHT SHIFT</h1>
+  <p id="overlayText"></p>
+  <button id="overlayButton" onclick="overlayAction()">ПРОДОВЖИТИ</button>
+  <button onclick="goMenu()">ГОЛОВНЕ МЕНЮ</button>
  </div>
 </div>
-
-<div id="jumpscare" class="hidden">☠</div>
 
 <script>
+const $=id=>document.getElementById(id);
+let savedNight=Number(localStorage.getItem("ns_night")||1);
+let night=1,seconds=0,power=100,usage=1;
+let running=false,cameraOpen=false,selectedCam=0;
+let doors={left:false,right:false},lights={left:false,right:false};
+let enemies=[],timer=null,aiTimer=null,attackTimer=null;
+let gameOver=false;
+
 const rooms=[
- ["CAM 01","ГОЛОВНА СЦЕНА","🎭"],
- ["CAM 02","ЇДАЛЬНЯ","🍽️"],
- ["CAM 03","ІГРОВА ЗАЛА","🕹️"],
- ["CAM 04","ЗАХІДНИЙ КОРИДОР","🚪"],
- ["CAM 05","СХІДНИЙ КОРИДОР","🚪"],
- ["CAM 06","КОМІРКА","📦"],
- ["CAM 07","КУХНЯ","🍳"],
- ["CAM 08","ЗАПАСНИЙ ЗАЛ","🎪"],
- ["CAM 09","ТЕХНІЧНА КІМНАТА","⚙️"],
- ["CAM 10","ЗАДНІЙ ПРОХІД","🌑"]
+"СЦЕНА","ЇДАЛЬНЯ","ЗАХІДНИЙ КОРИДОР","СХІДНИЙ КОРИДОР",
+"КУХНЯ","КОМІРКА","ГОЛОВНИЙ КОРИДОР","ДОДАТКОВА СЦЕНА",
+"АРХІВ","ВИХІД"
 ];
 
-let night=1,power=100,hour=0,seconds=0,gameTimer=null,aiTimer=null;
-let running=false,cameras=false,selectedCam=0;
-let doors={left:false,right:false},lights={left:false,right:false};
-let enemies=[],volume=55;
-let audioCtx=null;
+const characters=[
+{name:"БРУНО",face:"🐻",path:[0,1,2,6,10],side:"left",speed:1},
+{name:"РІКС",face:"🐰",path:[0,7,3,6,11],side:"right",speed:1.35},
+{name:"ФОКС",face:"🦊",path:[5,8,2,6,10],side:"left",speed:1.65},
+{name:"МОЛЛІ",face:"🐤",path:[0,1,4,3,11],side:"right",speed:.8}
+];
 
-const $=id=>document.getElementById(id);
-function show(id){$(id).classList.remove("hidden")}
-function hide(id){$(id).classList.add("hidden")}
-function toast(msg){
- $("toast").innerText=msg;$("toast").style.display="block";
- setTimeout(()=>$("toast").style.display="none",1800);
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ $(id).classList.add("active");
 }
-function sound(freq=180,duration=.12,type="sawtooth"){
- try{
-  if(volume===0)return;
-  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
-  let o=audioCtx.createOscillator(),g=audioCtx.createGain();
-  o.type=type;o.frequency.value=freq;g.gain.value=volume/100*.06;
-  o.connect(g);g.connect(audioCtx.destination);o.start();
-  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
-  o.stop(audioCtx.currentTime+duration);
- }catch(e){}
+function showSettings(){
+ showOverlay("НАЛАШТУВАННЯ","Звук і складність будуть розширені в наступних оновленнях.","ПОВЕРНУТИСЬ",goMenu);
 }
-function save(){
- localStorage.setItem("nightShiftSave",JSON.stringify({night:night}));
- $("continueLabel").innerText="NIGHT "+night;
+function showAbout(){
+ showOverlay("NIGHT SHIFT 2.0","Ти — нічний охоронець старого FAMILY FUN CENTER. Доживи до 6 AM. Не дозволяй аніматронікам дістатися до офісу.","ЗРОЗУМІЛО",goMenu);
 }
-function loadSave(){
- try{return JSON.parse(localStorage.getItem("nightShiftSave")||"null")}catch(e){return null}
+function showOverlay(title,text,button,action){
+ $("overlayTitle").textContent=title;
+ $("overlayText").textContent=text;
+ $("overlayButton").textContent=button;
+ $("overlay").classList.add("show");
+ overlayCallback=action;
 }
-function startGame(){night=1;beginNight()}
-function continueGame(){
- let s=loadSave();
- if(s){night=Math.max(1,s.night||1);beginNight()}
- else startGame();
+let overlayCallback=()=>goMenu();
+function overlayAction(){ $("overlay").classList.remove("show");overlayCallback(); }
+function goMenu(){
+ running=false;clearInterval(timer);clearInterval(aiTimer);clearInterval(attackTimer);
+ $("overlay").classList.remove("show");
+ $("camera").classList.remove("active");
+ showScreen("menu");
 }
-function beginNight(){
- clearInterval(gameTimer);clearInterval(aiTimer);
- hide("menu");hide("overlay");hide("story");show("office");
- power=100;hour=0;seconds=0;running=true;cameras=false;
+function startGame(n){
+ night=Math.max(1,Math.min(6,n||1));
+ seconds=0;power=100;gameOver=false;cameraOpen=false;
  doors={left:false,right:false};lights={left:false,right:false};
- enemies=[
-  {name:"BRUNO",icon:"🐻",room:0,side:"left",level:1,active:true},
-  {name:"RIX",icon:"🐰",room:0,side:"right",level:1,active:true},
-  {name:"FOX",icon:"🦊",room:8,side:"left",level:1,active:true},
-  {name:"MOLLY",icon:"🐤",room:1,side:"right",level:1,active:true}
- ];
- let diff=$("difficulty").value;
- let base=diff==="easy"?.65:diff==="hard"?1.4:1;
- enemies.forEach((e,i)=>e.level=(night+i)*base);
- $("nightNum").innerText=night;
- $("clock").innerText="12 AM";
- updateOffice();buildMap();updateCamera();
- show("overlay");
- $("dialogContent").innerHTML=`<h1>NIGHT ${night}</h1><p>Зміна починається о 12:00 AM.</p><p class="small">Доживи до 06:00. Стеж за камерами та бережи електрику.</p><button onclick="closeBriefing()">ПОЧАТИ НІЧ</button>`;
-}
-function closeBriefing(){
- hide("overlay");
- gameTimer=setInterval(tick,1000);
- aiTimer=setInterval(aiStep,4500);
+ enemies=characters.map((c,i)=>({name:c.name,face:c.face,path:c.path,side:c.side,speed:c.speed,pos:0,wait:0,active:i===0||night>=2&&i===1||night>=3&&i===2||night>=4&&i===3}));
+ $("overlay").classList.remove("show");
+ $("camera").classList.remove("active");
+ showScreen("office");
+ updateUI();renderOffice();
+ running=true;
+ clearInterval(timer);clearInterval(aiTimer);clearInterval(attackTimer);
+ timer=setInterval(tick,1000);
+ aiTimer=setInterval(aiStep,Math.max(1800,5200-night*450));
+ attackTimer=setInterval(checkAttacks,500);
 }
 function tick(){
  if(!running)return;
  seconds++;
- let duration=night===1?150:night===2?165:night===3?180:night===4?195:210;
- if(seconds>=duration){
-  hour++;seconds=0;
-  $("clock").innerText=(hour===0?"12":hour)+" AM";
-  if(hour>=6){winNight();return}
- }
- let drain=.035+(doors.left?.12:0)+(doors.right?.12:0)+(lights.left?.08:0)+(lights.right?.08:0)+(cameras?.10:0);
+ let hour=Math.min(6,Math.floor(seconds/12));
+ $("clock").textContent=hour===0?"12 AM":hour+" AM";
+ let drain=.12+(cameraOpen?.12:0)+(doors.left?.24:0)+(doors.right?.24:0)+(lights.left?.17:0)+(lights.right?.17:0);
  power=Math.max(0,power-drain);
- if(power<=0){powerOut();return}
- updateOffice();
+ if(power<=0){power=0;powerOut();return}
+ updateUI();
+ if(seconds>=72)winNight();
+}
+function updateUI(){
+ $("power").textContent=Math.ceil(power)+"%";
+ usage=1+(cameraOpen?1:0)+(doors.left?1:0)+(doors.right?1:0)+(lights.left?1:0)+(lights.right?1:0);
+ $("usage").innerHTML="";
+ for(let i=0;i<5;i++){let b=document.createElement("div");b.className="usagebar"+(i<usage?" on":"");$("usage").appendChild(b)}
+ $("nightLabel").textContent="НІЧ "+night;
+}
+function toggleDoor(side){
+ if(!running||power<=0)return;
+ doors[side]=!doors[side];
+ renderOffice();updateUI();
+}
+function toggleLight(side){
+ if(!running||power<=0)return;
+ lights[side]=!lights[side];
+ renderOffice();updateUI();
+}
+function renderOffice(){
+ $("leftDoor").classList.toggle("closed",doors.left);
+ $("rightDoor").classList.toggle("closed",doors.right);
+ $("leftLight").classList.toggle("on",lights.left);
+ $("rightLight").classList.toggle("on",lights.right);
+ $("leftDoorBtn").classList.toggle("active",doors.left);
+ $("rightDoorBtn").classList.toggle("active",doors.right);
+ $("leftLightBtn").classList.toggle("active",lights.left);
+ $("rightLightBtn").classList.toggle("active",lights.right);
+ let visible=enemies.find(e=>e.active&&e.pos>=e.path.length-1);
+ $("enemyOffice").textContent=visible?visible.face:"";
+ $("enemyOffice").classList.toggle("show",!!visible);
+ if(visible)$("enemyOffice").style.color=visible.name==="ФОКС"?"#c33":"#eee";
+}
+function toggleCameras(){
+ if(!running||power<=0)return;
+ cameraOpen=!cameraOpen;
+ $("camera").classList.toggle("active",cameraOpen);
+ $("camToggle").textContent=cameraOpen?"ЗАКРИТИ КАМЕРИ":"КАМЕРИ [C]";
+ if(cameraOpen)renderCamera();
+ updateUI();
+}
+function selectCam(n){
+ selectedCam=n;
+ document.querySelectorAll(".mapbtn").forEach((b,i)=>b.classList.toggle("selected",i===n));
+ renderCamera();
+}
+function renderCamera(){
+ $("camName").textContent="CAM "+String(selectedCam+1).padStart(2,"0")+" — "+rooms[selectedCam];
+ let found=enemies.filter(e=>e.active&&e.path[e.pos]===selectedCam);
+ $("camContent").className=found.length?"camEnemy":"camEmpty";
+ $("camContent").textContent=found.length?found.map(e=>e.face+"  "+e.name).join("     "):"NO MOVEMENT";
+ $("camLabel").textContent=found.length?"MOTION DETECTED":"SIGNAL: OK";
 }
 function aiStep(){
  if(!running||power<=0)return;
  enemies.forEach(e=>{
   if(!e.active)return;
-  let chance=(.13+e.level*.025)*(night>=4?1.3:1);
-  if(Math.random()<chance){
-   if(e.room<9)e.room++;
-   else attack(e);
+  if(Math.random()>Math.min(.85,.2+night*.09)*e.speed)return;
+  if(e.wait>0){e.wait--;return}
+  if(e.pos<e.path.length-1){
+   e.pos++;
+   if(e.pos===e.path.length-1)e.wait=1+Math.floor(Math.random()*2);
+  }else{
+   e.wait=1;
   }
  });
- updateCamera();
+ renderOffice();
+ if(cameraOpen)renderCamera();
 }
-function attack(e){
- if(doors[e.side]){
-  e.room=Math.max(0,e.room-2);
-  toast(e.name+" відійшов від дверей...");
-  sound(90,.2);
- }else lose(e);
-}
-function updateOffice(){
- $("powerNum").innerText=Math.ceil(power);
- $("powerFill").style.width=power+"%";
- $("usage").innerText="▮".repeat(Math.min(6,1+(doors.left?1:0)+(doors.right?1:0)+(lights.left?1:0)+(lights.right?1:0)+(cameras?1:0)));
- $("leftDoor").classList.toggle("closed",doors.left);
- $("rightDoor").classList.toggle("closed",doors.right);
- $("leftBeam").classList.toggle("hidden",!lights.left);
- $("rightBeam").classList.toggle("hidden",!lights.right);
- $("leftDoorBtn").classList.toggle("active",doors.left);
- $("rightDoorBtn").classList.toggle("active",doors.right);
- $("leftLightBtn").classList.toggle("lightOn",lights.left);
- $("rightLightBtn").classList.toggle("lightOn",lights.right);
-}
-function toggleDoor(side){
- if(!running||power<=0)return;
- doors[side]=!doors[side];lights[side]=false;
- sound(doors[side]?90:220,.1);updateOffice();
-}
-function toggleLight(side){
- if(!running||power<=0)return;
- lights[side]=!lights[side];
- if(lights[side])doors[side]=false;
- sound(300,.07,"square");updateOffice();
- let e=enemies.find(x=>x.side===side&&x.room>=8);
- if(lights[side]&&e)toast("⚠️ "+e.name+" ПОРУЧ!");
-}
-function toggleCameras(){
- if(!running||power<=0)return;
- cameras=!cameras;
- $("cameraPanel").classList.toggle("hidden",!cameras);
- sound(cameras?400:200,.08,"square");
- if(cameras)updateCamera();
-}
-function buildMap(){
- $("camMap").innerHTML="";
- rooms.forEach((r,i)=>{
-  let b=document.createElement("button");
-  b.innerText=r[0];b.onclick=()=>{selectedCam=i;updateCamera()};
-  b.id="cam"+i;$("camMap").appendChild(b);
- });
-}
-function updateCamera(){
+function checkAttacks(){
  if(!running)return;
- let room=rooms[selectedCam];
- $("camRoomName").innerText=room[0]+" • "+room[1];
- let found=enemies.filter(e=>e.room===selectedCam);
- $("camScene").innerText=found.length?found.map(e=>e.icon).join(" "):room[2];
- $("camStatus").innerText=found.length?found.map(e=>e.name+" DETECTED").join(" / "):"NO MOVEMENT";
- rooms.forEach((r,i)=>$("cam"+i)?.classList.toggle("selected",i===selectedCam));
-}
-function winNight(){
- running=false;clearInterval(gameTimer);clearInterval(aiTimer);
- sound(700,.5,"sine");
- let completed=night;
- night=Math.min(6,night+1);save();
- show("overlay");
- $("dialogContent").innerHTML=`<h1 style="color:#6be39a">6:00 AM</h1><h2>ТИ ВИЖИВ!</h2><p>Ніч ${completed} завершена.</p><p>Ти отримав новий запис у журналі охорони.</p><button onclick="nextNight()">ПРОДОВЖИТИ</button>`;
-}
-function nextNight(){
- if(night>5){
-  $("dialogContent").innerHTML=`<h1>СЕКРЕТ ВІДКРИТО</h1><p>Ти пережив усі п'ять ночей. Але в архіві з'явився дивний запис...</p><p>«Вони не вимикаються. Вони просто чекають».</p><button onclick="night=6;beginNight()">СЕКРЕТНА НІЧ 6</button><button onclick="returnMenu()">ГОЛОВНЕ МЕНЮ</button>`;
- }else beginNight();
-}
-function powerOut(){
- power=0;running=false;clearInterval(gameTimer);clearInterval(aiTimer);
- doors={left:false,right:false};lights={left:false,right:false};cameras=false;
- hide("cameraPanel");updateOffice();toast("ЕЛЕКТРИКА ВИЧЕРПАНА...");
- setTimeout(()=>lose({name:"ТІНЬ",icon:"☠"}),2500);
+ enemies.forEach(e=>{
+  if(!e.active||e.pos<e.path.length-1)return;
+  let blocked=doors[e.side];
+  if(blocked){
+   if(Math.random()<.12){
+    e.pos=Math.max(0,e.pos-2);e.wait=0;
+   }
+  }else if(Math.random()<.12){
+   lose(e);
+  }
+ });
+ renderOffice();
 }
 function lose(e){
- if(!running&&power>0)return;
- running=false;clearInterval(gameTimer);clearInterval(aiTimer);
- $("jumpscare").innerText=e.icon||"☠";show("jumpscare");sound(70,.8);
- setTimeout(()=>{
-  hide("jumpscare");show("overlay");
-  $("dialogContent").innerHTML=`<h1 style="color:#d52b3b">GAME OVER</h1><p>${e.name} тебе знайшов.</p><p>Ти не пережив ніч ${night}.</p><button onclick="retryNight()">СПРОБУВАТИ ЩЕ РАЗ</button><button onclick="returnMenu()">ГОЛОВНЕ МЕНЮ</button>`;
- },1600);
+ if(!running)return;
+ running=false;clearInterval(timer);clearInterval(aiTimer);clearInterval(attackTimer);
+ $("camera").classList.remove("active");
+ $("overlayTitle").textContent="YOU ARE DEAD";
+ $("overlayText").textContent=e.name+" дістався до офісу...";
+ $("overlayButton").textContent="СПРОБУВАТИ ЩЕ";
+ overlayCallback=()=>startGame(night);
+ $("overlay").classList.add("show");
 }
-function retryNight(){beginNight()}
-function returnMenu(){
- running=false;clearInterval(gameTimer);clearInterval(aiTimer);
- hide("office");hide("cameraPanel");hide("overlay");show("menu");
- let s=loadSave();$("continueLabel").innerText=s?"NIGHT "+s.night:"—";
+function powerOut(){
+ running=false;clearInterval(timer);clearInterval(aiTimer);clearInterval(attackTimer);
+ doors={left:false,right:false};lights={left:false,right:false};
+ renderOffice();
+ showOverlay("POWER OUT","Електрика закінчилася. Ти залишився в темряві...","ЩЕ РАЗ",()=>startGame(night));
 }
-function showStory(){show("story")}
-function hideStory(){hide("story")}
-function openSettings(){show("settings")}
-function closeSettings(){
- volume=Number($("volume").value);
- hide("settings");
+function winNight(){
+ running=false;clearInterval(timer);clearInterval(aiTimer);clearInterval(attackTimer);
+ if(night<6){
+  savedNight=Math.max(savedNight,night+1);
+  localStorage.setItem("ns_night",savedNight);
+  showOverlay("6 AM","Ти пережив ніч "+night+"!","НАСТУПНА НІЧ",()=>startGame(night+1));
+ }else{
+  localStorage.setItem("ns_night",1);savedNight=1;
+  showOverlay("СЕКРЕТ РОЗКРИТО","Ти пережив усі шість ночей. Але історія FAMILY FUN CENTER ще не закінчена...","ГОЛОВНЕ МЕНЮ",goMenu);
+ }
 }
-function aboutGame(){
- show("overlay");
- $("dialogContent").innerHTML="<h1>ABOUT NIGHT SHIFT</h1><p>Незалежна хоррор-гра про нічну зміну в покинутому FAMILY FUN CENTER.</p><p>Стеж за камерами. Контролюй двері. Не довіряй тиші.</p><button onclick='hide(\"overlay\")'>ЗАКРИТИ</button>";
-}
-window.addEventListener("beforeunload",()=>{if(running)save()});
-
-/* Захист від подвійного тапу та масштабування на iPhone */
-let lastTouchEnd=0;
-document.addEventListener("touchend",function(event){
- let now=Date.now();
- if(now-lastTouchEnd<=320)event.preventDefault();
- lastTouchEnd=now;
-},{passive:false});
-document.addEventListener("dblclick",function(event){
- event.preventDefault();
-},{passive:false});
-document.addEventListener("gesturestart",function(event){
- event.preventDefault();
-},{passive:false});
-document.addEventListener("gesturechange",function(event){
- event.preventDefault();
-},{passive:false});
-
-let oldSave=loadSave();
-if(oldSave)$("continueLabel").innerText="NIGHT "+oldSave.night;
+document.addEventListener("keydown",e=>{
+ if(e.key.toLowerCase()==="c")toggleCameras();
+ if(e.key==="ArrowLeft")toggleDoor("left");
+ if(e.key==="ArrowRight")toggleDoor("right");
+ if(e.key==="Escape"&&cameraOpen)toggleCameras();
+});
+document.addEventListener("dblclick",e=>e.preventDefault());
+document.addEventListener("gesturestart",e=>e.preventDefault());
+document.addEventListener("contextmenu",e=>e.preventDefault());
 </script>
 </body>
 </html>
-
