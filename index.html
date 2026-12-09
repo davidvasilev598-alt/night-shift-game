@@ -4,382 +4,397 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>NIGHT SHIFT 2.1</title>
+<title>NIGHT SHIFT 3.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#050607;color:#eee;font-family:Arial,sans-serif;overflow:hidden;touch-action:manipulation}
-button{color:white;background:#202326;border:1px solid #666;border-radius:4px;padding:10px;font-weight:bold;cursor:pointer}
-button:active{background:#555}
-#game{height:100dvh;width:100vw;position:relative;overflow:hidden;background:#080a0d}
-.screen{position:absolute;inset:0;display:none}
-.screen.active{display:block}
-#menu{background:radial-gradient(ellipse at center,#292929,#050505 70%);text-align:center}
-.menuCenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:90%;display:flex;align-items:center;flex-direction:column}
-.logo{font-size:clamp(35px,8vw,75px);font-weight:1000;letter-spacing:5px;text-shadow:4px 4px #8a1717,0 0 30px #9c1616}
-.subtitle{letter-spacing:5px;color:#aaa;font-size:12px;margin:8px}
-.menuButtons{display:flex;flex-direction:column;gap:10px;width:min(300px,85vw);margin-top:30px}
-.menuButtons button{background:#111;border:1px solid #777;font-size:15px;padding:15px;letter-spacing:2px}
-.topbar{position:absolute;top:9px;left:12px;z-index:5;text-shadow:0 2px 5px black}
-#clock{font-size:24px;font-weight:bold}
-#nightLabel{color:#aaa;font-size:12px}
-#powerBox{position:absolute;right:12px;top:10px;text-align:right;z-index:5;font-size:12px}
-#power{font-size:22px;font-weight:bold}
-#usage{display:flex;gap:4px;justify-content:flex-end;margin-top:5px}
-.usagebar{height:8px;width:13px;background:#333;border:1px solid #666}
-.usagebar.on{background:#eee}
-#room{position:absolute;inset:0;background:linear-gradient(#101316 0%,#25282a 50%,#080a0c 100%);overflow:hidden}
-.wall{position:absolute;left:13%;right:13%;top:0;height:76%;background:linear-gradient(90deg,#171a1d,#282a2b 50%,#171a1d);border-left:8px solid #090a0b;border-right:8px solid #090a0b;box-shadow:inset 0 0 65px #000}
-.backdoor{position:absolute;left:50%;top:13%;transform:translateX(-50%);height:52%;width:27%;background:linear-gradient(90deg,#050607,#25282a 50%,#050607);border:8px solid #090a0b;box-shadow:0 0 35px #000}
-.poster{position:absolute;top:17%;left:19%;width:17%;height:18%;background:#101313;border:4px solid #444;transform:rotate(-3deg);display:grid;place-items:center;text-align:center;color:#aaa;font-size:10px}
-.poster.right{left:auto;right:19%;transform:rotate(3deg)}
-.doorway{position:absolute;top:9%;height:68%;width:13%;background:#020304;border:5px solid #090a0b;overflow:hidden;z-index:2}
-.doorway.left{left:0}.doorway.right{right:0}
-.door{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#292c2f 0 22px,#111315 23px 27px);transform:translateY(-105%);transition:.25s;border:3px solid #555}
-.door.closed{transform:translateY(0)}
-.doorlight{position:absolute;inset:0;background:#e8e6ae;opacity:0;transition:.15s;box-shadow:inset 0 0 45px #fff}
-.doorlight.on{opacity:.6}
-.control{position:absolute;top:39%;width:12%;display:flex;flex-direction:column;gap:8px;z-index:5}
-.control.left{left:13%}.control.right{right:13%}
-.control button{font-size:10px;padding:12px 3px;background:#151719;border-color:#777}
-.control button.active{background:#922222;border-color:#f44}
-.desk{position:absolute;bottom:-3%;left:18%;right:18%;height:28%;background:linear-gradient(#282727,#101112 25%,#050607);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);border-top:5px solid #555}
-.monitor{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);width:22%;height:13%;background:#030707;border:6px solid #444;display:grid;place-items:center;color:#52665a;font-size:10px}
-.fan{position:absolute;bottom:26%;left:39%;font-size:clamp(25px,5vw,55px);color:#777;animation:spin 2s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-#officeEnemy{position:absolute;top:20%;font-size:clamp(60px,15vw,130px);z-index:3;opacity:0;filter:drop-shadow(0 0 18px red);pointer-events:none}
-#officeEnemy.left{left:0}#officeEnemy.right{right:0}
-#officeEnemy.show{opacity:1}
-#camToggle{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);z-index:8;width:155px;background:#16191b;border:2px solid #888;letter-spacing:2px}
-#camera{position:absolute;inset:0;z-index:15;display:none;background:#070909}
-#camera.active{display:block}
-#camScene{position:absolute;inset:0;background:linear-gradient(#1b2020,#080a0a);overflow:hidden}
-#camScene:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff13 4px 5px);pointer-events:none;z-index:4}
-#camScene:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 100px #000;pointer-events:none}
-#camName{position:absolute;top:4%;left:4%;z-index:5;font-size:clamp(13px,2.5vw,20px);font-weight:bold;text-shadow:0 2px 4px black}
-#camRoom{position:absolute;inset:17% 8% 17%;border:6px solid #303333;background:linear-gradient(90deg,#121717,#292d2d 50%,#121717);box-shadow:0 0 30px #000;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:12px}
-#camRoom:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 20%,#0005 21% 22%),linear-gradient(transparent 70%,#0009);pointer-events:none}
-#camMonsters{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap}
-.camMonster{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:75px;text-shadow:0 2px 6px black}
-.camFace{font-size:clamp(48px,10vw,100px);filter:drop-shadow(0 0 15px #000);animation:appear .4s}
-.camMonster strong{font-size:12px;color:#ff7777;letter-spacing:1px}
-@keyframes appear{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
-#camEmpty{position:absolute;color:#aaa;letter-spacing:4px;font-size:13px}
-#camFooter{position:absolute;bottom:3%;left:3%;z-index:6;color:#aaa;font-size:11px}
-#map{position:absolute;right:2%;bottom:5%;width:min(38%,290px);height:48%;background:#080c0ceF;border:2px solid #777;padding:7px;z-index:6;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);gap:5px}
-.mapbtn{position:relative;background:#252a2a;border:1px solid #555;font-size:clamp(8px,1.5vw,11px);padding:3px;text-align:center}
-.mapbtn.selected{background:#39474a;border-color:#fff}
-.mapbtn.hasEnemy{background:#632222;border-color:#ff4d4d}
-.mapbtn .mark{display:block;color:#ff7777;font-size:9px;margin-top:3px}
-#camClose{position:absolute;bottom:4%;left:3%;z-index:8}
-#overlay{position:absolute;inset:0;background:#000e;z-index:30;display:none;align-items:center;justify-content:center;text-align:center;flex-direction:column;padding:20px}
-#overlay.show{display:flex}
-#overlay h1{font-size:clamp(35px,8vw,65px);margin:10px}
-#overlay p{color:#aaa}
-#overlay button{min-width:180px;margin:6px}
-@media(orientation:portrait){
- #game:after{content:"ПОВЕРНИ ТЕЛЕФОН ГОРИЗОНТАЛЬНО";position:absolute;inset:0;background:#08090b;z-index:100;display:grid;place-items:center;text-align:center;font-size:22px;font-weight:bold;letter-spacing:2px;padding:30px}
-}
+body{margin:0;background:#050608;color:#eee;font-family:Arial,sans-serif;overflow:hidden}
+#game{position:fixed;inset:0}
+canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;inset:0;pointer-events:none}
+.top{position:absolute;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;text-shadow:0 2px 5px #000;font-weight:bold}
+#clock{font-size:25px}
+#night{font-size:13px;color:#bbb}
+#power{font-size:15px}
+#power.low{color:#ff4444}
+#status{position:absolute;top:55px;left:14px;font-size:11px;color:#aaa}
+#controls{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 12px;gap:8px}
+.group{display:flex;gap:7px;pointer-events:auto;flex-wrap:wrap}
+button{background:#171b20;border:1px solid #59616b;color:#eee;border-radius:7px;padding:12px 14px;font-size:12px;font-weight:bold;min-height:44px}
+button:active{background:#39434e}
+button.active{background:#8b2525;border-color:#e75c5c}
+#camPanel{display:none;position:absolute;right:12px;top:85px;bottom:85px;width:min(190px,42vw);background:#090d10dd;border:1px solid #58616b;padding:9px;pointer-events:auto;overflow:auto}
+#camPanel.show{display:block}
+#camPanel h3{font-size:13px;margin:2px 0 8px}
+.cam{width:100%;margin:3px 0;text-align:left;padding:10px;font-size:11px}
+#camName{position:absolute;left:50%;top:53px;transform:translateX(-50%);font-size:13px;color:#c8d0d5;text-shadow:0 2px 5px black;white-space:nowrap}
+#message{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);font-size:22px;font-weight:bold;text-align:center;text-shadow:0 3px 8px #000;width:90%;display:none}
+#overlay{position:fixed;inset:0;background:radial-gradient(#25282b,#030405 75%);display:flex;align-items:center;justify-content:center;z-index:5;text-align:center;padding:24px}
+#box{max-width:430px}
+#box h1{font-size:38px;letter-spacing:5px;margin:0 0 8px}
+#box p{color:#aab0b5;line-height:1.5;font-size:14px}
+#start{margin-top:20px;background:#8b2020;border:0;padding:16px 34px;font-size:15px}
+#jumpscare{display:none;position:fixed;inset:0;background:#000;z-index:8;align-items:center;justify-content:center;font-size:100px}
+#portrait{display:none;position:fixed;inset:0;background:#050608;z-index:10;align-items:center;justify-content:center;text-align:center;padding:30px}
+@media(orientation:portrait){#portrait{display:flex}}
+@media(max-width:600px){button{padding:10px 9px;font-size:10px;min-height:40px}.top{top:8px}.group{gap:4px}#controls{padding:0 6px}#clock{font-size:21px}}
 </style>
 </head>
 <body>
-<div id="game">
-<section id="menu" class="screen active">
- <div class="menuCenter">
-  <div class="logo">NIGHT SHIFT</div>
-  <div class="subtitle">FAMILY FUN CENTER</div>
-  <div style="color:#777;margin-top:10px;font-size:11px">THE NIGHT IS NOT OVER</div>
-  <div class="menuButtons">
-   <button onclick="startGame(1)">НОВА ГРА</button>
-   <button onclick="startGame(savedNight)">ПРОДОВЖИТИ</button>
-   <button onclick="about()">ПРО ГРУ</button>
+<div id="game"></div>
+<div id="hud">
+ <div class="top"><div><div id="clock">12 AM</div><div id="night">NIGHT 1</div></div><div id="power">POWER: 100%</div></div>
+ <div id="status">SYSTEM: ONLINE</div>
+ <div id="camName"></div>
+ <div id="message"></div>
+ <div id="camPanel"><h3>ОГЛЯД КАМЕР</h3><div id="camButtons"></div></div>
+ <div id="controls">
+  <div class="group">
+   <button id="leftDoor">ЛІВІ ДВЕРІ</button>
+   <button id="leftLight">ЛІВЕ СВІТЛО</button>
+  </div>
+  <div class="group">
+   <button id="cams">КАМЕРИ</button>
+   <button id="rightLight">ПРАВЕ СВІТЛО</button>
+   <button id="rightDoor">ПРАВІ ДВЕРІ</button>
   </div>
  </div>
- <div style="position:absolute;bottom:12px;width:100%;text-align:center;color:#444;font-size:10px">NIGHT SHIFT 2.1 • SMART ANIMATRONICS</div>
-</section>
-
-<section id="office" class="screen">
- <div id="room">
-  <div class="wall"></div>
-  <div class="backdoor"></div>
-  <div class="poster">FAMILY<br>FUN<br>CENTER</div>
-  <div class="poster right">HAVE A<br>GREAT<br>TIME!</div>
-  <div class="doorway left"><div id="leftDoor" class="door"></div><div id="leftLight" class="doorlight"></div></div>
-  <div class="doorway right"><div id="rightDoor" class="door"></div><div id="rightLight" class="doorlight"></div></div>
-  <div id="officeEnemy"></div>
-  <div class="desk"></div>
-  <div class="monitor">SYSTEM ONLINE</div>
-  <div class="fan">✣</div>
-  <div class="control left">
-   <button id="leftDoorBtn" onclick="toggleDoor('left')">ДВЕРІ</button>
-   <button id="leftLightBtn" onclick="toggleLight('left')">СВІТЛО</button>
-  </div>
-  <div class="control right">
-   <button id="rightDoorBtn" onclick="toggleDoor('right')">ДВЕРІ</button>
-   <button id="rightLightBtn" onclick="toggleLight('right')">СВІТЛО</button>
-  </div>
- </div>
- <div class="topbar"><div id="clock">12 AM</div><div id="nightLabel">НІЧ 1</div></div>
- <div id="powerBox">POWER<br><span id="power">100%</span><div id="usage"></div></div>
- <button id="camToggle" onclick="toggleCameras()">КАМЕРИ [C]</button>
-</section>
-
-<section id="camera">
- <div id="camScene">
-  <div id="camName">CAM 01 — ГОЛОВНА СЦЕНА</div>
-  <div id="camRoom">
-   <div id="camEmpty">NO MOVEMENT</div>
-   <div id="camMonsters"></div>
-  </div>
- </div>
- <div id="map"></div>
- <div id="camFooter">SIGNAL: OK</div>
- <button id="camClose" onclick="toggleCameras()">ЗАКРИТИ КАМЕРИ</button>
-</section>
-
+</div>
 <div id="overlay">
- <h1 id="overlayTitle"></h1>
- <p id="overlayText"></p>
- <button id="overlayButton" onclick="overlayAction()">ПРОДОВЖИТИ</button>
- <button onclick="goMenu()">ГОЛОВНЕ МЕНЮ</button>
+ <div id="box">
+  <h1>NIGHT SHIFT</h1>
+  <div style="color:#a33;letter-spacing:4px;font-size:12px">FAMILY FUN CENTER</div>
+  <p>Ти — нічний охоронець старого розважального комплексу.<br>Стеж за аніматроніками через камери. Не дай їм дістатися до офісу.</p>
+  <p style="font-size:11px">Керування: двері, світло та камери. Бережи електрику.</p>
+  <button id="start">ПОЧАТИ НІЧ</button>
+ </div>
 </div>
-</div>
+<div id="jumpscare">☠</div>
+<div id="portrait">Поверни телефон горизонтально, щоб грати в NIGHT SHIFT.</div>
 
-<script>
-const $=id=>document.getElementById(id);
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
+const root=document.getElementById('game');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x080b10);
+scene.fog=new THREE.Fog(0x080b10,18,65);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+root.appendChild(renderer.domElement);
+
+const officeCam=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,100);
+officeCam.position.set(0,3.2,19);
+officeCam.lookAt(0,2.2,12);
+
+const ambient=new THREE.AmbientLight(0x687080,.65);
+scene.add(ambient);
+const mainLight=new THREE.PointLight(0xb8c9dd,30,28);
+mainLight.position.set(0,5,15);
+scene.add(mainLight);
+
+function mat(color,roughness=.8,metalness=0){
+ return new THREE.MeshStandardMaterial({color,roughness,metalness});
+}
+const floorMat=mat(0x24272a),wallMat=mat(0x34383c),darkMat=mat(0x090b0e);
+function box(parent,x,y,z,w,h,d,m){
+ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+ o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;
+}
+function ball(parent,x,y,z,r,m,sx=1,sy=1,sz=1){
+ const o=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),m);
+ o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;parent.add(o);return o;
+}
+
+// ОФІС
+box(scene,0,-.25,15,16,.5,12,floorMat);
+box(scene,0,5,15,16,.3,12,darkMat);
+box(scene,-8,2.5,15,.35,5,12,wallMat);
+box(scene,8,2.5,15,.35,5,12,wallMat);
+box(scene,0,2.5,21,16,5,.3,wallMat);
+box(scene,-3,1,12,3,.4,1.5,mat(0x17191c));
+box(scene,-3,1.35,12,2.8,.3,1.2,mat(0x393d42));
+box(scene,3,1,12,2,.4,1.5,mat(0x17191c));
+box(scene,0,2.2,10,5,2,.2,mat(0x14181b));
+for(let i=0;i<4;i++)box(scene,-1.5+i,2.3,9.86,.06,1.5,.05,mat(0x555b60));
+box(scene,0,.15,17,2,.3,1,mat(0x111315));
+
+// ДВЕРІ
+const doors={left:null,right:null};
+doors.left=box(scene,-7.1,2.5,15,.35,5,.5,mat(0x5b6268,.5,.5));
+doors.right=box(scene,7.1,2.5,15,.35,5,.5,mat(0x5b6268,.5,.5));
+doors.left.visible=false;doors.right.visible=false;
+
+// СВІТЛО КОРИДОРІВ
+const sideLights={
+ left:new THREE.PointLight(0xffe0a0,0,13),
+ right:new THREE.PointLight(0xffe0a0,0,13)
+};
+sideLights.left.position.set(-7,3,12);
+sideLights.right.position.set(7,3,12);
+scene.add(sideLights.left,sideLights.right);
+
+// КОМПЛЕКС: 3D-КІМНАТИ
 const rooms=[
- {name:"ГОЛОВНА СЦЕНА",short:"СЦЕНА"},
- {name:"ЇДАЛЬНЯ",short:"ЇДАЛЬНЯ"},
- {name:"ЗАХІДНИЙ КОРИДОР",short:"ЗАХІД"},
- {name:"СХІДНИЙ КОРИДОР",short:"СХІД"},
- {name:"КУХНЯ",short:"КУХНЯ"},
- {name:"КОМІРКА",short:"КОМІРКА"},
- {name:"ГОЛОВНИЙ КОРИДОР",short:"КОРИДОР"},
- {name:"ДРУГА СЦЕНА",short:"СЦЕНА 2"},
- {name:"АРХІВ",short:"АРХІВ"},
- {name:"ВИХІД",short:"ВИХІД"}
+ {name:'СЦЕНА',x:-10,z:-8},
+ {name:'ЇДАЛЬНЯ',x:0,z:-8},
+ {name:'ІГРОВА ЗАЛА',x:10,z:-8},
+ {name:'ЗАХІДНИЙ КОРИДОР',x:-10,z:1},
+ {name:'ЦЕНТРАЛЬНИЙ КОРИДОР',x:0,z:1},
+ {name:'СХІДНИЙ КОРИДОР',x:10,z:1},
+ {name:'КОМІРКА',x:-10,z:10},
+ {name:'ЗАПАСНИЙ ВИХІД',x:0,z:10},
+ {name:'ПЕРЕД ОФІСОМ',x:10,z:10}
 ];
+const cameras=[];
+rooms.forEach((r,i)=>{
+ box(scene,r.x,-.18,r.z,8,.35,8,mat(i%2?0x202326:0x292b2d));
+ // стіни з відкритим переднім боком
+ box(scene,r.x,2,r.z-4,8,4,.25,wallMat);
+ box(scene,r.x-4,2,r.z, .25,4,8,wallMat);
+ box(scene,r.x+4,2,r.z, .25,4,8,wallMat);
+ box(scene,r.x,4,r.z,8,.2,8,darkMat);
+ const light=new THREE.PointLight(0x9eb0bd,7,13);
+ light.position.set(r.x,3.5,r.z);scene.add(light);
+ const c=new THREE.PerspectiveCamera(68,1,.1,50);
+ c.position.set(r.x,3.1,r.z+5.7);
+ c.lookAt(r.x,1.6,r.z);
+ cameras.push(c);
+ // декорації
+ box(scene,r.x-1.7,.65,r.z-1,1.3,1.3,.8,mat(0x34383a));
+ box(scene,r.x+1.6,.35,r.z-2,.8,.7,.8,mat(0x48413a));
+ for(let j=0;j<3;j++)box(scene,r.x-2+j*2,.08,r.z+2,.8,.15,.8,mat(0x454545));
+});
 
-const templates=[
- {name:"БРУНО",face:"🐻",path:[0,1,2,6,8,10],side:"left",speed:1},
- {name:"РІКС",face:"🐰",path:[0,7,3,5,9,11],side:"right",speed:1.2},
- {name:"ФОКС",face:"🦊",path:[4,8,2,6,10],side:"left",speed:1.5},
- {name:"МОЛЛІ",face:"🐤",path:[0,1,4,3,5,11],side:"right",speed:.85}
-];
-
-let night=1,savedNight=Number(localStorage.getItem("ns_night")||1);
-let seconds=0,power=100,running=false,cameraOpen=false,selectedCam=0;
-let doors={left:false,right:false},lights={left:false,right:false};
-let enemies=[],timer=null,aiTimer=null,attackTimer=null;
-let overlayCallback=()=>goMenu();
-
-function showScreen(id){
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- $(id).classList.add("active");
-}
-function overlay(title,description,button,callback){
- $("overlayTitle").textContent=title;
- $("overlayText").textContent=description;
- $("overlayButton").textContent=button;
- overlayCallback=callback;
- $("overlay").classList.add("show");
-}
-function overlayAction(){
- $("overlay").classList.remove("show");
- overlayCallback();
-}
-function about(){
- overlay("NIGHT SHIFT","Ти — нічний охоронець старого FAMILY FUN CENTER. Стеж за камерами та не дозволь аніматронікам дістатися до офісу.","НАЗАД",goMenu);
-}
-function goMenu(){
- stopGame();
- $("overlay").classList.remove("show");
- showScreen("menu");
-}
-function stopGame(){
- running=false;
- clearInterval(timer);clearInterval(aiTimer);clearInterval(attackTimer);
-}
-function startGame(n){
- stopGame();
- night=Math.max(1,Math.min(6,n||1));
- seconds=0;power=100;cameraOpen=false;
- doors={left:false,right:false};lights={left:false,right:false};
- enemies=templates.map((t,i)=>({
-  ...t,pos:0,wait:0,active:i===0||night>=2&&i===1||night>=3&&i===2||night>=4&&i===3
- }));
- $("overlay").classList.remove("show");
- $("camera").classList.remove("active");
- showScreen("office");
- updateUI();renderOffice();buildMap();
- running=true;
- timer=setInterval(tick,1000);
- aiTimer=setInterval(aiStep,Math.max(1800,5000-night*450));
- attackTimer=setInterval(checkAttacks,500);
-}
-function tick(){
- if(!running)return;
- seconds++;
- let hour=Math.min(6,Math.floor(seconds/12));
- $("clock").textContent=hour===0?"12 AM":hour+" AM";
- let drain=.12+(cameraOpen?.12:0)+(doors.left?.24:0)+(doors.right?.24:0)+(lights.left?.17:0)+(lights.right?.17:0);
- power=Math.max(0,power-drain);
- if(power<=0){powerOut();return}
- updateUI();
- if(seconds>=72)winNight();
-}
-function updateUI(){
- $("power").textContent=Math.ceil(power)+"%";
- let usage=1+(cameraOpen?1:0)+(doors.left?1:0)+(doors.right?1:0)+(lights.left?1:0)+(lights.right?1:0);
- $("usage").innerHTML="";
- for(let i=0;i<5;i++){
-  let b=document.createElement("div");
-  b.className="usagebar"+(i<usage?" on":"");
-  $("usage").appendChild(b);
+// СТВОРЕННЯ АНІМАТРОНІКІВ
+function makeBot(type,color){
+ const g=new THREE.Group();
+ const body=mat(color,.65,.18),joint=mat(0x17191c,.8,.3);
+ const eye=mat(0xff2525,.2,.1),white=mat(0xe8e2cb);
+ ball(g,0,1.5,0,.72,body,1,.9,.65);
+ ball(g,0,2.55,0,.66,body,1,.9,.75);
+ ball(g,-.25,2.65,.55,.13,white);
+ ball(g,.25,2.65,.55,.13,white);
+ ball(g,-.25,2.65,.67,.065,eye);
+ ball(g,.25,2.65,.67,.065,eye);
+ ball(g,0,2.25,.57,.32,joint,1,.55,.5);
+ box(g,0,2.05,.83,.55,.09,.12,mat(0x111111));
+ // вуха
+ if(type==='БРУНО'){
+  ball(g,-.48,3.1,0,.27,body,1,1,.7);ball(g,.48,3.1,0,.27,body,1,1,.7);
+ }else if(type==='РІКС'){
+  ball(g,-.3,3.55,0,.18,body,.65,2.5,.65);ball(g,.3,3.55,0,.18,body,.65,2.5,.65);
+ }else if(type==='ФОКС'){
+  ball(g,-.4,3.2,0,.16,body,.7,1.8,.7);ball(g,.4,3.2,0,.16,body,.7,1.8,.7);
+ }else{
+  ball(g,-.38,3.15,0,.24,body,1,1.4,.8);ball(g,.38,3.15,0,.24,body,1,1.4,.8);
+  ball(g,0,2.3,.9,.22,mat(0xe0b43c),1,.7,.6);
  }
- $("nightLabel").textContent="НІЧ "+night;
+ // руки і ноги
+ for(const s of [-1,1]){
+  const arm=box(g,s*.83,1.55,0,.28,1.1,.3,body);arm.rotation.z=s*.12;
+  box(g,s*.35,.55,0,.38,.95,.4,joint);
+  ball(g,s*.35,.12,.08,.25,body,1,.5,1.3);
+ }
+ // груди
+ box(g,0,1.55,.48,.65,.48,.13,joint);
+ g.userData={type};
+ return g;
 }
+
+const bots=[
+ {name:'БРУНО',type:'БРУНО',color:0x76502d,path:[0,1,4,5,8],side:'right',step:0},
+ {name:'РІКС',type:'РІКС',color:0x777c91,path:[2,1,4,3,6],side:'left',step:0},
+ {name:'ФОКС',type:'ФОКС',color:0x9b3b25,path:[0,3,4,7,6],side:'left',step:0},
+ {name:'МОЛЛІ',type:'МОЛЛІ',color:0xb99b38,path:[2,5,4,7,8],side:'right',step:0}
+];
+bots.forEach((b,i)=>{
+ b.mesh=makeBot(b.type,b.color);
+ scene.add(b.mesh);
+ b.mesh.position.set(rooms[b.path[0]].x,0,rooms[b.path[0]].z);
+ b.target=b.path[0];
+ b.nextMove=8+i*3;
+});
+
+// КАМЕРИ В ІНТЕРФЕЙСІ
+const camButtons=document.getElementById('camButtons');
+rooms.forEach((r,i)=>{
+ const b=document.createElement('button');
+ b.className='cam';b.textContent=`CAM ${String(i+1).padStart(2,'0')} — ${r.name}`;
+ b.onclick=()=>selectCamera(i);
+ camButtons.appendChild(b);
+});
+let currentCam=-1;
+let cameraMode=false;
+function selectCamera(i){
+ currentCam=i;cameraMode=true;
+ document.getElementById('camName').textContent=`CAM ${String(i+1).padStart(2,'0')} / ${rooms[i].name}`;
+ [...camButtons.children].forEach((b,n)=>b.classList.toggle('active',n===i));
+}
+function officeView(){
+ cameraMode=false;currentCam=-1;
+ document.getElementById('camName').textContent='';
+ document.getElementById('camPanel').classList.remove('show');
+ document.getElementById('cams').classList.remove('active');
+}
+
+// КЕРУВАННЯ
+let leftClosed=false,rightClosed=false,leftLit=false,rightLit=false;
 function toggleDoor(side){
- if(!running||power<=0)return;
- doors[side]=!doors[side];
- renderOffice();updateUI();
+ if(power<=0||!running)return;
+ if(side==='left'){leftClosed=!leftClosed;doors.left.visible=leftClosed;document.getElementById('leftDoor').classList.toggle('active',leftClosed)}
+ else{rightClosed=!rightClosed;doors.right.visible=rightClosed;document.getElementById('rightDoor').classList.toggle('active',rightClosed)}
 }
 function toggleLight(side){
+ if(power<=0||!running)return;
+ if(side==='left'){leftLit=!leftLit;sideLights.left.intensity=leftLit?22:0;document.getElementById('leftLight').classList.toggle('active',leftLit)}
+ else{rightLit=!rightLit;sideLights.right.intensity=rightLit?22:0;document.getElementById('rightLight').classList.toggle('active',rightLit)}
+}
+document.getElementById('leftDoor').onclick=()=>toggleDoor('left');
+document.getElementById('rightDoor').onclick=()=>toggleDoor('right');
+document.getElementById('leftLight').onclick=()=>toggleLight('left');
+document.getElementById('rightLight').onclick=()=>toggleLight('right');
+document.getElementById('cams').onclick=()=>{
  if(!running||power<=0)return;
- lights[side]=!lights[side];
- renderOffice();updateUI();
+ cameraMode=!cameraMode;
+ document.getElementById('camPanel').classList.toggle('show',cameraMode);
+ document.getElementById('cams').classList.toggle('active',cameraMode);
+ if(cameraMode)selectCamera(currentCam<0?0:currentCam);
+ else officeView();
+};
+
+// ІГРОВА ЛОГІКА
+let power=100,running=false,won=false,gameTime=0,last=0,night=1;
+const clock=document.getElementById('clock');
+const powerEl=document.getElementById('power');
+const status=document.getElementById('status');
+const message=document.getElementById('message');
+function setMessage(t){message.textContent=t;message.style.display='block';setTimeout(()=>message.style.display='none',1800)}
+function updateClock(){
+ const hour=Math.min(6,Math.floor(gameTime/30));
+ clock.textContent=hour===0?'12 AM':hour+' AM';
 }
-function renderOffice(){
- $("leftDoor").classList.toggle("closed",doors.left);
- $("rightDoor").classList.toggle("closed",doors.right);
- $("leftLight").classList.toggle("on",lights.left);
- $("rightLight").classList.toggle("on",lights.right);
- $("leftDoorBtn").classList.toggle("active",doors.left);
- $("rightDoorBtn").classList.toggle("active",doors.right);
- $("leftLightBtn").classList.toggle("active",lights.left);
- $("rightLightBtn").classList.toggle("active",lights.right);
- let atDoor=enemies.find(e=>e.active&&e.pos===e.path.length-1);
- $("officeEnemy").textContent=atDoor?atDoor.face:"";
- $("officeEnemy").className=atDoor?"show "+atDoor.side:"";
-}
-function buildMap(){
- $("map").innerHTML="";
- rooms.forEach((room,i)=>{
-  let b=document.createElement("button");
-  b.className="mapbtn";
-  b.id="map"+i;
-  b.innerHTML="CAM "+String(i+1).padStart(2,"0")+"<br>"+room.short;
-  b.onclick=()=>selectCam(i);
-  $("map").appendChild(b);
+function resetGame(){
+ power=100;gameTime=0;running=true;won=false;
+ leftClosed=rightClosed=leftLit=rightLit=false;
+ doors.left.visible=doors.right.visible=false;
+ sideLights.left.intensity=sideLights.right.intensity=0;
+ document.querySelectorAll('#controls button').forEach(b=>b.classList.remove('active'));
+ bots.forEach((b,i)=>{
+  b.step=0;b.target=b.path[0];b.nextMove=8+i*3;
+  b.mesh.position.set(rooms[b.target].x,0,rooms[b.target].z);
  });
- updateMap();
+ officeView();
+ document.getElementById('overlay').style.display='none';
+ status.textContent='SYSTEM: ONLINE';
+ setMessage('12:00 AM — НІЧ 1');
 }
-function updateMap(){
- rooms.forEach((room,i)=>{
-  let b=$("map"+i);
-  if(!b)return;
-  let found=enemies.filter(e=>e.active&&e.path[e.pos]===i);
-  b.classList.toggle("selected",selectedCam===i);
-  b.classList.toggle("hasEnemy",found.length>0);
-  b.innerHTML="CAM "+String(i+1).padStart(2,"0")+"<br>"+room.short+
-   (found.length?'<span class="mark">'+found.map(e=>e.name).join(", ")+'</span>':"");
- });
-}
-function toggleCameras(){
- if(!running||power<=0)return;
- cameraOpen=!cameraOpen;
- $("camera").classList.toggle("active",cameraOpen);
- $("camToggle").textContent=cameraOpen?"ЗАКРИТИ КАМЕРИ":"КАМЕРИ [C]";
- if(cameraOpen)renderCamera();
- updateUI();
-}
-function selectCam(n){
- selectedCam=n;
- updateMap();
- renderCamera();
-}
-function renderCamera(){
- $("camName").textContent="CAM "+String(selectedCam+1).padStart(2,"0")+" — "+rooms[selectedCam].name;
- let found=enemies.filter(e=>e.active&&e.path[e.pos]===selectedCam);
- $("camMonsters").innerHTML="";
- found.forEach(e=>{
-  let div=document.createElement("div");
-  div.className="camMonster";
-  let face=document.createElement("div");
-  face.className="camFace";
-  face.textContent=e.face;
-  let name=document.createElement("strong");
-  name.textContent=e.name;
-  div.append(face,name);
-  $("camMonsters").appendChild(div);
- });
- $("camEmpty").style.display=found.length?"none":"block";
- $("camFooter").textContent=found.length?"MOTION DETECTED: "+found.map(e=>e.name).join(", "):"SIGNAL: OK — РУХУ НЕМАЄ";
-}
-function aiStep(){
+function lose(who){
  if(!running)return;
- enemies.forEach(e=>{
-  if(!e.active)return;
-  if(e.wait>0){e.wait--;return}
-  let chance=Math.min(.88,.30+night*.07)*e.speed;
-  if(Math.random()>chance)return;
-  if(e.pos<e.path.length-1){
-   e.pos++;
-   e.wait=e.name==="ФОКС"?0:1;
-  }
- });
- updateMap();
- renderOffice();
- if(cameraOpen)renderCamera();
+ running=false;
+ const scare=document.getElementById('jumpscare');
+ scare.style.display='flex';
+ scare.textContent='☠';
+ setTimeout(()=>{
+  scare.style.display='none';
+  document.getElementById('overlay').style.display='flex';
+  document.querySelector('#box h1').textContent='GAME OVER';
+  document.querySelector('#box p').textContent=who+' дістався до офісу. Спробуй ще раз.';
+  document.getElementById('start').textContent='СПРОБУВАТИ ЩЕ';
+ },1300);
 }
-function checkAttacks(){
- if(!running)return;
- enemies.forEach(e=>{
-  if(!e.active||e.pos!==e.path.length-1)return;
-  if(doors[e.side]){
-   if(Math.random()<.12){
-    e.pos=Math.max(0,e.pos-2);
-    e.wait=1;
-   }
-  }else if(Math.random()<.10){
-   lose(e);return;
-  }
- });
- updateMap();renderOffice();
+function win(){
+ running=false;won=true;
+ document.getElementById('overlay').style.display='flex';
+ document.querySelector('#box h1').textContent='6 AM';
+ document.querySelector('#box p').textContent='Ти пережив першу ніч у FAMILY FUN CENTER.';
+ document.getElementById('start').textContent='НАСТУПНА НІЧ';
 }
-function lose(e){
- if(!running)return;
- stopGame();
- $("camera").classList.remove("active");
- overlay("YOU ARE DEAD",e.name+" дістався до офісу...","СПРОБУВАТИ ЩЕ",()=>startGame(night));
-}
-function powerOut(){
- stopGame();
- doors={left:false,right:false};lights={left:false,right:false};
- renderOffice();
- overlay("POWER OUT","Електрика закінчилася. Ти залишився в темряві...","ЩЕ РАЗ",()=>startGame(night));
-}
-function winNight(){
- stopGame();
- if(night<6){
-  savedNight=Math.max(savedNight,night+1);
-  localStorage.setItem("ns_night",savedNight);
-  overlay("6 AM","Ти пережив ніч "+night+"!","НАСТУПНА НІЧ",()=>startGame(night+1));
+function moveBot(b,now){
+ if(now<b.nextMove)return;
+ b.nextMove=now+7+Math.random()*6;
+ if(b.step<b.path.length-1){
+  b.step++;
+  b.target=b.path[b.step];
+  const r=rooms[b.target];
+  b.mesh.position.set(r.x,0,r.z);
+  b.mesh.rotation.y=Math.random()*Math.PI*2;
  }else{
-  savedNight=1;
-  localStorage.setItem("ns_night",1);
-  overlay("СЕКРЕТ РОЗКРИТО","Ти пережив усі шість ночей. Але історія FAMILY FUN CENTER ще не закінчена...","ГОЛОВНЕ МЕНЮ",goMenu);
+  const closed=b.side==='left'?leftClosed:rightClosed;
+  if(closed){
+   b.step=Math.max(1,b.step-2);
+   b.target=b.path[b.step];
+   const r=rooms[b.target];
+   b.mesh.position.set(r.x,0,r.z);
+   setMessage(b.name+' відступив!');
+  }else{
+   lose(b.name);
+  }
  }
 }
-document.addEventListener("keydown",e=>{
- if(e.key.toLowerCase()==="c")toggleCameras();
- if(e.key==="ArrowLeft")toggleDoor("left");
- if(e.key==="ArrowRight")toggleDoor("right");
- if(e.key==="Escape"&&cameraOpen)toggleCameras();
+function update(dt){
+ if(!running)return;
+ gameTime+=dt;
+ // 3 хвилини на ніч: 30 секунд на годину
+ if(gameTime>=180){win();return}
+ updateClock();
+ const drain=.045+(leftClosed?.09:0)+(rightClosed?.09:0)+(leftLit?.07:0)+(rightLit?.07:0)+(cameraMode?.025:0);
+ power=Math.max(0,power-drain*dt);
+ powerEl.textContent='POWER: '+Math.ceil(power)+'%';
+ powerEl.classList.toggle('low',power<20);
+ if(power<=0){
+  status.textContent='POWER OUT';
+  leftClosed=rightClosed=leftLit=rightLit=false;
+  doors.left.visible=doors.right.visible=false;
+  sideLights.left.intensity=sideLights.right.intensity=0;
+  setTimeout(()=>{if(running)lose('НЕВІДОМИЙ');},4500);
+ }
+ bots.forEach(b=>moveBot(b,gameTime));
+ status.textContent=power<=0?'POWER OUT':cameraMode?'CAMERA SYSTEM ACTIVE':'SYSTEM: ONLINE';
+}
+
+// ПОВОРОТ ОФІСНОЇ КАМЕРИ ПАЛЬЦЕМ / МИШКОЮ
+let dragging=false,lastX=0,yaw=0;
+renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX});
+window.addEventListener('pointerup',()=>dragging=false);
+window.addEventListener('pointermove',e=>{
+ if(!dragging||cameraMode)return;
+ const dx=e.clientX-lastX;lastX=e.clientX;
+ yaw-=dx*.004;
+ yaw=Math.max(-.85,Math.min(.85,yaw));
+ officeCam.rotation.y=yaw;
 });
-document.addEventListener("dblclick",e=>e.preventDefault());
-document.addEventListener("gesturestart",e=>e.preventDefault());
-document.addEventListener("contextmenu",e=>e.preventDefault());
+
+// РЕНДЕР
+function render(){
+ requestAnimationFrame(render);
+ const now=performance.now()/1000;
+ const dt=Math.min(.05,now-(last||now));last=now;
+ update(dt);
+ // легка анімація аніматроніків
+ bots.forEach((b,i)=>{
+  if(b.mesh.visible){
+   b.mesh.position.y=Math.sin(now*2+i)*.035;
+   b.mesh.rotation.z=Math.sin(now*1.5+i)*.015;
+  }
+ });
+ const activeCamera=cameraMode&&currentCam>=0?cameras[currentCam]:officeCam;
+ renderer.render(scene,activeCamera);
+}
+render();
+
+document.getElementById('start').onclick=()=>{
+ night=1;
+ document.getElementById('night').textContent='NIGHT '+night;
+ resetGame();
+};
+window.addEventListener('resize',()=>{
+ renderer.setSize(innerWidth,innerHeight);
+ officeCam.aspect=innerWidth/innerHeight;officeCam.updateProjectionMatrix();
+});
 </script>
 </body>
 </html>
